@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ACC Tools</title>
+  <style>
+    :root {
+      --cor1: #ccd3c7; /* tom claro */
+      --cor2: #86a58a;
+      --cor3: #547d74;
+      --cor4: #375556;
+      --cor5: #2e3f46; /* tom mais escuro */
+    }
+
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background-color: var(--cor1);
+      margin: 0;
+      padding: 0;
+      color: #1f1f1f;
+    }
+
+    header {
+      background-color: var(--cor5);
+      color: white;
+      display: flex;
+      justify-content: center;
+      padding: 15px 0;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    nav {
+      display: flex;
+      gap: 40px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      padding-bottom: 5px;
+      transition: 0.3s;
+    }
+
+    nav a.active {
+      border-bottom: 3px solid var(--cor2);
+    }
+
+    nav a:hover {
+      color: var(--cor2);
+    }
+
+    main {
+      max-width: 900px;
+      background-color: white;
+      margin: 40px auto;
+      padding: 30px 40px;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      color: var(--cor4);
+      border-bottom: 2px solid var(--cor3);
+      padding-bottom: 8px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+      color: var(--cor4);
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      resize: vertical;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      min-height: 80px;
+    }
+
+    .full {
+      grid-column: 1 / 3;
+    }
+
+    button {
+      background-color: var(--cor3);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: var(--cor4);
+    }
+
+    .links-section {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .links-container {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--cor5);
+      padding: 20px;
+      font-size: 13px;
+    }
+
+    .btnCopy {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="#" class="active">Template</a>
+      <a href="#">Dashboards</a>
+      <a href="#">Links</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Template</h2>
+    <form id="templateForm">
+      <div class="form-grid">
+        <div>
+          <label for="case">Case:</label>
+          <input type="text" id="case" name="case">
+        </div>
+        <div>
+          <label for="dataAbertura">Data de Abertura:</label>
+          <input type="text" id="dataAbertura" name="dataAbertura">
+        </div>
+
+        <div class="full">
+          <label for="situacao">Situação:</label>
+          <textarea id="situacao" name="situacao"></textarea>
+        </div>
+
+        <div class="full">
+          <label for="causa">Causa:</label>
+          <textarea id="causa" name="causa"></textarea>
+        </div>
+
+        <div class="full">
+          <label for="etapas">Etapas do processo para chegar ao bug:</label>
+          <textarea id="etapas" name="etapas"></textarea>
+        </div>
+
+        <div class="full">
+          <label>Links:</label>
+          <div class="links-container" id="linksContainer">
+            <input type="text" name="link" placeholder="Link 1">
+          </div>
+          <button type="button" id="addLink">Add +</button>
+        </div>
+
+        <div>
+          <label for="base">Base onde simulou:</label>
+          <input type="text" id="base" name="base">
+        </div>
+        <div>
+          <label for="versao">Versão/Data da causa:</label>
+          <input type="text" id="versao" name="versao">
+        </div>
+
+        <div class="full">
+          <label for="motivo">Motivo do processo:</label>
+          <textarea id="motivo" name="motivo"></textarea>
+        </div>
+
+        <div class="full">
+          <label for="info">Informações adicionais:</label>
+          <textarea id="info" name="info"></textarea>
+        </div>
+
+        <div class="full">
+          <label for="sql">Consultas SQL:</label>
+          <textarea id="sql" name="sql"></textarea>
+        </div>
+      </div>
+    </form>
+    <div class="btnCopy">
+      <button type="button" id="copyText">Copiar Texto</button>
+    </div>
+  </main>
+
+  <footer>
+    Marcelo Campitelli © 2025
+  </footer>
+
+  <script>
+    const addLinkBtn = document.getElementById('addLink');
+    const linksContainer = document.getElementById('linksContainer');
+    let linkCount = 1;
+
+    addLinkBtn.addEventListener('click', () => {
+      linkCount++;
+      const newLink = document.createElement('input');
+      newLink.type = 'text';
+      newLink.name = 'link';
+      newLink.placeholder = 'Link ' + linkCount;
+      linksContainer.appendChild(newLink);
+    });
+
+    const copyBtn = document.getElementById('copyText');
+
+    function getValue(id, fallback = 'N/A') {
+      const el = document.getElementById(id);
+      const v = el ? el.value.trim() : '';
+      return v ? v : fallback;
+    }
+
+    function getLinksText() {
+      const inputs = Array.from(document.querySelectorAll('#linksContainer input[name="link"]'));
+      const values = inputs.map(i => i.value.trim()).filter(v => v.length);
+      if (values.length === 0) return 'N/A';
+      return values.join('\n');
+    }
+
+    function formatDateIfEmpty(value) {
+      if (value && value.trim()) return value.trim();
+      return 'N/A';
+    }
+
+    function buildDocumentationText() {
+      const caseId = getValue('case', 'N/A');
+      const dataAbertura = formatDateIfEmpty(document.getElementById('dataAbertura')?.value);
+      const situacao = getValue('situacao', 'N/A');
+      const causa = getValue('causa', 'N/A');
+      const etapas = getValue('etapas', 'N/A');
+      const links = getLinksText();
+      const base = getValue('base', 'N/A');
+      const versao = getValue('versao', 'N/A');
+      const motivo = getValue('motivo', 'N/A');
+      const info = getValue('info', 'N/A');
+      const sql = getValue('sql', 'N/A');
+
+      return [
+        '*** Documentação ACC ***',
+        '',
+        `Case: ${caseId}`,
+        `Data de abertura: ${dataAbertura}`,
+        '',
+        `Situação: ${situacao}`,
+        '',
+        `Causa: ${causa}`,
+        '',
+        `Etapas do processo para chegar ao bug: ${etapas}`,
+        '',
+        'Links:',
+        links,
+        '',
+        `Base onde simulou o problema: ${base}`,
+        '',
+        `A partir de qual versão começou (versão antiga, versão nova): ${versao}`,
+        '',
+        `Motivo do processo*: ${motivo}`,
+        '',
+        `Informações adicionais: ${info}`,
+        '',
+        'Consultas SQL utilizadas para análise estão anexadas:',
+        sql
+      ].join('\n');
+    }
+
+    function clearForm() {
+      const form = document.getElementById('templateForm');
+      if (form) form.reset();
+
+      linksContainer.innerHTML = '';
+      linkCount = 1;
+      const first = document.createElement('input');
+      first.type = 'text';
+      first.name = 'link';
+      first.placeholder = 'Link 1';
+      linksContainer.appendChild(first);
+    }
+
+    copyBtn.addEventListener('click', async () => {
+      const text = buildDocumentationText();
+      try {
+        await navigator.clipboard.writeText(text);
+        const old = copyBtn.innerText;
+        copyBtn.innerText = 'Copiado!';
+        clearForm();
+        setTimeout(() => copyBtn.innerText = old, 1800);
+      } catch (err) {
+        window.prompt('Selecione e copie o texto abaixo:', text);
+      }
+    });
+  </script>
+</body>
+</html>
